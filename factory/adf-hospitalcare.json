@@ -1,0 +1,16 @@
+{
+	"name": "adf-hospitalcare",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "eastus",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "b619ff21-8220-4f66-9b34-c44303e0f02a",
+		"tenantId": "8afd4e30-c210-4c30-924f-1cba5e4c731e"
+	}
+}
