@@ -50,6 +50,8 @@
 			{
 				"name": "Source to silver Ingestion",
 				"type": "Copy",
+				"state": "Inactive",
+				"onInactiveMarkAs": "Succeeded",
 				"dependsOn": [
 					{
 						"activity": "Read Table details",
@@ -143,11 +145,11 @@
 					"notebookPath": "/Users/learningvideoexpert@gmail.com/hospitalcare-adb-repo/Landing_to_Bronze",
 					"baseParameters": {
 						"source_system": {
-							"value": "@activity('Source to silver Ingestion').output.firstRow.source_system",
+							"value": "@activity('Read Table details').output.firstRow.source_system",
 							"type": "Expression"
 						},
 						"table_name": {
-							"value": "@activity('Source to silver Ingestion').output.firstRow.bronze_table_name",
+							"value": "@activity('Read Table details').output.firstRow.bronze_table_name",
 							"type": "Expression"
 						},
 						"landing_timestamp": {
