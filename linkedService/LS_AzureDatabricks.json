@@ -1,0 +1,13 @@
+{
+	"name": "LS_AzureDatabricks",
+	"type": "Microsoft.DataFactory/factories/linkedservices",
+	"properties": {
+		"annotations": [],
+		"type": "AzureDatabricks",
+		"typeProperties": {
+			"domain": "https://adb-7405613410306444.4.azuredatabricks.net",
+			"existingClusterId": "1229-102312-wn1twjob",
+			"encryptedCredential": "ew0KICAiVmVyc2lvbiI6ICIyMDE3LTExLTMwIiwNCiAgIlByb3RlY3Rpb25Nb2RlIjogIktleSIsDQogICJTZWNyZXRDb250ZW50VHlwZSI6ICJQbGFpbnRleHQiLA0KICAiQ3JlZGVudGlhbElkIjogIkRBVEFGQUNUT1JZQEQ5QTE1NTM5LTIyQzItNDYwMy05MUMyLTE2RUM1NTg1NTJBRV8wZDMwNjMwNS0xMjFmLTQ5YmYtOTQ0OS03NGVkYTRlOTc4NTUiDQp9"
+		}
+	}
+}
