@@ -32,7 +32,7 @@
 				}
 			},
 			{
-				"name": "ForEach1",
+				"name": "Ingest All tables",
 				"type": "ForEach",
 				"dependsOn": [
 					{
@@ -59,9 +59,9 @@
 							},
 							"userProperties": [],
 							"typeProperties": {
-								"variableName": "test",
+								"variableName": "test1",
 								"value": {
-									"value": "@item()",
+									"value": "@string(item().table_id)",
 									"type": "Expression"
 								}
 							}
@@ -79,6 +79,9 @@
 		"variables": {
 			"test": {
 				"type": "Integer"
+			},
+			"test1": {
+				"type": "String"
 			}
 		},
 		"annotations": []
