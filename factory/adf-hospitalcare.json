@@ -1,6 +1,12 @@
 {
 	"name": "adf-hospitalcare",
 	"properties": {
+		"globalParameters": {
+			"email_recipient": {
+				"type": "string",
+				"value": "learningvideoexpert@gmail.com"
+			}
+		},
 		"trustModeClaimForMi": {
 			"value": "Disabled",
 			"editable": true,
