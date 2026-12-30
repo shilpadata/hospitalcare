@@ -1,0 +1,57 @@
+{
+	"$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentParameters.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"value": "adf-hospitalcare"
+		},
+		"AzurePostgreSql1_password": {
+			"value": ""
+		},
+		"LS_AzureDatabricks_accessToken": {
+			"value": ""
+		},
+		"LS_PostgreSql_password": {
+			"value": ""
+		},
+		"AzurePostgreSql1_properties_typeProperties_server": {
+			"value": "ep-dark-mouse-br4olj5h-pooler.c-6.ap-southeast-1.aws.neon.tech"
+		},
+		"AzurePostgreSql1_properties_typeProperties_database": {
+			"value": "neondb"
+		},
+		"AzurePostgreSql1_properties_typeProperties_username": {
+			"value": "neondb_owner"
+		},
+		"LS_ADLS_properties_typeProperties_url": {
+			"value": "https://hospitalcareproject.dfs.core.windows.net/"
+		},
+		"LS_AzureDatabricks_properties_typeProperties_existingClusterId": {
+			"value": "1229-102312-wn1twjob"
+		},
+		"LS_AzureSqlDatabase_properties_typeProperties_server": {
+			"value": "hospitalcare-server.database.windows.net"
+		},
+		"LS_AzureSqlDatabase_properties_typeProperties_database": {
+			"value": "sql-db-hospitalcare"
+		},
+		"LS_Keyvault_properties_typeProperties_baseUrl": {
+			"value": "https://hospitalcare-keyvault.vault.azure.net/"
+		},
+		"LS_PostgreSql_properties_typeProperties_server": {
+			"value": "ep-dark-mouse-br4olj5h-pooler.c-6.ap-southeast-1.aws.neon.tech"
+		},
+		"LS_PostgreSql_properties_typeProperties_database": {
+			"value": "neondb"
+		},
+		"LS_PostgreSql_properties_typeProperties_username": {
+			"value": "neondb_owner"
+		},
+		"containerUri": {
+			"value": ""
+		},
+		"containerSasToken": {
+			"value": ""
+		}
+	}
+}
