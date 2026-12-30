@@ -455,13 +455,16 @@
 		],
 		"parameters": {
 			"table_id": {
-				"type": "string"
+				"type": "string",
+				"defaultValue": "5"
 			},
 			"adf_run_id": {
-				"type": "string"
+				"type": "string",
+				"defaultValue": "a6"
 			},
 			"source_file_format": {
-				"type": "string"
+				"type": "string",
+				"defaultValue": "adls_csv"
 			}
 		},
 		"variables": {
