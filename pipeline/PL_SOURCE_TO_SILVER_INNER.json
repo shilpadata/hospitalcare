@@ -50,8 +50,6 @@
 			{
 				"name": "Source to silver Ingestion",
 				"type": "Copy",
-				"state": "Inactive",
-				"onInactiveMarkAs": "Succeeded",
 				"dependsOn": [
 					{
 						"activity": "Read Table details",
