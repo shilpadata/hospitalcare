@@ -406,10 +406,6 @@
 											"storeSettings": {
 												"type": "AzureBlobFSReadSettings",
 												"recursive": false,
-												"modifiedDatetimeStart": {
-													"value": "@variables('start_time')",
-													"type": "Expression"
-												},
 												"deleteFilesAfterCompletion": false
 											},
 											"formatSettings": {
