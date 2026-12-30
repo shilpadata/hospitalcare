@@ -70,7 +70,7 @@
 					"source": {
 						"type": "PostgreSqlV2Source",
 						"query": {
-							"value": "select * from PUBLIC.@{activity('Read Table details').output.firstRow.source_table_name}",
+							"value": "select * from PUBLIC.@{activity('Read Table details').output.firstRow.source_table_name}@{\n    if(equals(activity('Read Table details').output.firstRow.load_type,'FULL')\n,'',\nconcat(\n'where ',activity('Read Table details').output.firstRow.watermark_column  ,' > ','''',\nvariables('watermark_value'),\n''''         )    )}\n",
 							"type": "Expression"
 						},
 						"queryTimeout": "02:00:00"
@@ -183,6 +183,10 @@
 						},
 						"landing_timestamp": {
 							"value": "@variables('start_time')",
+							"type": "Expression"
+						},
+						"merge_keys": {
+							"value": "@coalesce(activity('Read Table details').output.firstRow.merge_keys,'')",
 							"type": "Expression"
 						}
 					}
