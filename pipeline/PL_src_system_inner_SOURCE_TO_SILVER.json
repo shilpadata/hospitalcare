@@ -81,8 +81,8 @@
 							"value": "@variables('start_time')",
 							"type": "Expression"
 						},
-						"Source_file_format": {
-							"value": "@coalesce(activity('Read Table details').output.firstRow.Source_file_format,'')",
+						"source_file_format": {
+							"value": "@coalesce(activity('Read Table details').output.firstRow.source_file_format,'')",
 							"type": "Expression"
 						}
 					}
@@ -339,7 +339,7 @@
 										"source": {
 											"type": "PostgreSqlV2Source",
 											"query": {
-												"value": "select * from PUBLIC.@{activity('Read Table details').output.firstRow.source_table_name}@{\n    if(equals(activity('Read Table details').output.firstRow.load_type,'FULL')\n,'',\nconcat(\n'where ',activity('Read Table details').output.firstRow.watermark_column  ,' > ','''',\nvariables('watermark_value'),\n''''         )    )}\n",
+												"value": "select * from PUBLIC.@{activity('Read Table details').output.firstRow.source_table_name}@{\n    if(equals(activity('Read Table details').output.firstRow.load_type,'FULL')\n,'',\nconcat(\n' where ',activity('Read Table details').output.firstRow.watermark_column  ,' > ','''',\nvariables('watermark_value'),\n''''         )    )}\n",
 												"type": "Expression"
 											},
 											"queryTimeout": "02:00:00"
@@ -406,6 +406,10 @@
 											"storeSettings": {
 												"type": "AzureBlobFSReadSettings",
 												"recursive": false,
+												"modifiedDatetimeStart": {
+													"value": "@variables('watermark_value')",
+													"type": "Expression"
+												},
 												"deleteFilesAfterCompletion": false
 											},
 											"formatSettings": {
@@ -455,16 +459,10 @@
 		],
 		"parameters": {
 			"table_id": {
-				"type": "string",
-				"defaultValue": "5"
+				"type": "string"
 			},
 			"adf_run_id": {
-				"type": "string",
-				"defaultValue": "a6"
-			},
-			"source_file_format": {
-				"type": "string",
-				"defaultValue": "adls_csv"
+				"type": "string"
 			}
 		},
 		"variables": {
