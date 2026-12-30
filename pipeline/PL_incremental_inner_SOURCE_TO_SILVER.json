@@ -188,6 +188,10 @@
 						"merge_keys": {
 							"value": "@coalesce(activity('Read Table details').output.firstRow.merge_keys,'')",
 							"type": "Expression"
+						},
+						"load_type": {
+							"value": "@activity('Read Table details').output.firstRow.load_type",
+							"type": "Expression"
 						}
 					}
 				},
@@ -270,6 +274,52 @@
 									"value": "@activity('Read Watermark').output.firstRow.watermark_value",
 									"type": "Expression"
 								}
+							}
+						}
+					]
+				}
+			},
+			{
+				"name": "Check Load Type and Watermark",
+				"type": "IfCondition",
+				"dependsOn": [
+					{
+						"activity": "bronze_silver",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"userProperties": [],
+				"typeProperties": {
+					"ifTrueActivities": [
+						{
+							"name": "Script1",
+							"type": "Script",
+							"dependsOn": [],
+							"policy": {
+								"timeout": "0.12:00:00",
+								"retry": 0,
+								"retryIntervalInSeconds": 30,
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": [],
+							"linkedServiceName": {
+								"referenceName": "LS_AzureSqlDatabase",
+								"type": "LinkedServiceReference"
+							},
+							"typeProperties": {
+								"scripts": [
+									{
+										"type": "Query",
+										"text": {
+											"value": "Update ctrl.watermark\nSet watermark_value = SYSUTCDATETIME()\nWhere table_id = @{pipeline().parameters.table_id}\n",
+											"type": "Expression"
+										}
+									}
+								],
+								"scriptBlockExecutionTimeout": "02:00:00"
 							}
 						}
 					]
