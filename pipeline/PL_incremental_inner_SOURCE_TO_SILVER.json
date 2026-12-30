@@ -292,9 +292,13 @@
 				],
 				"userProperties": [],
 				"typeProperties": {
+					"expression": {
+						"value": "@not(equals(activity('Read Table details').output.firstRow.load_type,'FULL' ))",
+						"type": "Expression"
+					},
 					"ifTrueActivities": [
 						{
-							"name": "Script1",
+							"name": "Update watermark",
 							"type": "Script",
 							"dependsOn": [],
 							"policy": {
