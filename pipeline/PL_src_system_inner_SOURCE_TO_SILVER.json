@@ -255,7 +255,7 @@
 									{
 										"type": "Query",
 										"text": {
-											"value": "Update ctrl.watermark\nSet watermark_value = SYSUTCDATETIME()\nWhere table_id = @{pipeline().parameters.table_id}\n",
+											"value": "update ctrl.watermark\nset watermark_value='@{formatDateTime(addMinutes(activity('Read Table details').ExecutionStartTime,-10),'yyyy-MM-ddTHH:mm:ssZ')}'\nwhere table_id=@{pipeline().parameters.table_id}\n",
 											"type": "Expression"
 										}
 									}
