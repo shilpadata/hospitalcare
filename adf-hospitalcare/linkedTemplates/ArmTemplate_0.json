@@ -1080,7 +1080,7 @@
 							"source": {
 								"type": "PostgreSqlV2Source",
 								"query": {
-									"value": "select * from PUBLIC.@{activity('Read Table details').output.firstRow.source_table_name}@{\n    if(equals(activity('Read Table details').output.firstRow.load_type,'FULL')\n,'',\nconcat(\n'where ',activity('Read Table details').output.firstRow.watermark_column  ,' > ','''',\nvariables('watermark_value'),\n''''         )    )}\n",
+									"value": "select * from PUBLIC.@{activity('Read Table details').output.firstRow.source_table_name}@{\n    if(equals(activity('Read Table details').output.firstRow.load_type,'FULL')\n,'',\nconcat(\n' where ',activity('Read Table details').output.firstRow.watermark_column  ,' > ','''',\nvariables('watermark_value'),\n''''         )    )}\n",
 									"type": "Expression"
 								},
 								"queryTimeout": "02:00:00"
@@ -1330,7 +1330,7 @@
 											{
 												"type": "Query",
 												"text": {
-													"value": "Update ctrl.watermark\nSet watermark_value = SYSUTCDATETIME()\nWhere table_id = @{pipeline().parameters.table_id}\n",
+													"value": "update ctrl.watermark\nset watermark_value='@{formatDateTime(addMinutes(activity('Read Table details').ExecutionStartTime,-10),'yyyy-MM-ddTHH:mm:ssZ')}'\nwhere table_id=@{pipeline().parameters.table_id}\n",
 													"type": "Expression"
 												}
 											}
@@ -1668,7 +1668,7 @@
 											{
 												"type": "Query",
 												"text": {
-													"value": "Update ctrl.watermark\nSet watermark_value = SYSUTCDATETIME()\nWhere table_id = @{pipeline().parameters.table_id}\n",
+													"value": "update ctrl.watermark\nset watermark_value='@{formatDateTime(addMinutes(activity('Read Table details').ExecutionStartTime,-10),'yyyy-MM-ddTHH:mm:ssZ')}'\nwhere table_id=@{pipeline().parameters.table_id}\n",
 													"type": "Expression"
 												}
 											}
@@ -2326,7 +2326,7 @@
 					},
 					"adf_run_id": {
 						"type": "string",
-						"defaultValue": "a4"
+						"defaultValue": "scd2_1"
 					}
 				},
 				"variables": {
